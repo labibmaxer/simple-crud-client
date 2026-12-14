@@ -1,11 +1,13 @@
 import React from 'react';
 
-const page = () => {
+const UserDetailPage = async ({params}) => {
+    const { userid } = params;
+    const user = await getUserbyId(userid);
     return (
         <div>
-            
+            <h2>User details </h2>
         </div>
     );
 };
 
-export default page;
+export default UserDetailPage;
