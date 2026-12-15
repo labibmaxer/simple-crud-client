@@ -30,7 +30,7 @@ const UsersTable = ({users}) => {
 
                                       <Button variant="outline">Edit</Button>
                                       </Link>
-                                                                  <Link href={`/users/${user._id}`} className="text-blue-500 hover:underline">
+                                                                  
 <AlertDialog>
       <Button variant="danger">Delete Project</Button>
       <AlertDialog.Backdrop>
@@ -59,7 +59,6 @@ const UsersTable = ({users}) => {
         </AlertDialog.Container>
       </AlertDialog.Backdrop>
     </AlertDialog>
-                                      </Link>
 
                                       
                                                           
