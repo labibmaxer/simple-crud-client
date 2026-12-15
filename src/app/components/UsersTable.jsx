@@ -2,18 +2,18 @@ import React from 'react';
 import { Table } from '@heroui/react';
 import Link from 'next/link';
 import { Button } from '@heroui/react';
+import { AlertDialog } from '@heroui/react';
 const UsersTable = ({users}) => {
     return (
         <Table>
     <Table.ScrollContainer>
       <Table.Content aria-label="Example table">
-        <Table.Header>
-          <Table.Column>Name</Table.Column>
-          <Table.Column>Role</Table.Column>
-           <Table.Column>Email</Table.Column>
-                      <Table.Column>Details</Table.Column>
-
-        </Table.Header>
+       <Table.Header>
+  <Table.Column isRowHeader>Name</Table.Column>
+  <Table.Column>Role</Table.Column>
+  <Table.Column>Email</Table.Column>
+  <Table.Column>Details</Table.Column>
+</Table.Header>
         <Table.Body>
             {
                 users.map(user => (
@@ -25,9 +25,44 @@ const UsersTable = ({users}) => {
                         <Table.Cell>
                             <Link href={`/users/${user._id}`} className="text-blue-500 hover:underline">
                                       <Button variant="outline">Detail</Button>
+                                      </Link>
+                                                                  <Link href={`/users/${user._id}`} className="text-blue-500 hover:underline">
+
                                       <Button variant="outline">Edit</Button>
-                                      <Button variant="danger">Delete</Button>
-                                                            </Link>
+                                      </Link>
+                                                                  <Link href={`/users/${user._id}`} className="text-blue-500 hover:underline">
+<AlertDialog>
+      <Button variant="danger">Delete Project</Button>
+      <AlertDialog.Backdrop>
+        <AlertDialog.Container>
+          <AlertDialog.Dialog className="sm:max-w-[400px]">
+            <AlertDialog.CloseTrigger />
+            <AlertDialog.Header>
+              <AlertDialog.Icon status="danger" />
+              <AlertDialog.Heading>Delete project permanently?</AlertDialog.Heading>
+            </AlertDialog.Header>
+            <AlertDialog.Body>
+              <p>
+                This will permanently delete <strong>{user.name}</strong> and all of its
+                data. This action cannot be undone.
+              </p>
+            </AlertDialog.Body>
+            <AlertDialog.Footer>
+              <Button slot="close" variant="tertiary">
+                Cancel
+              </Button>
+              <Button slot="close" variant="danger">
+                Delete Project
+              </Button>
+            </AlertDialog.Footer>
+          </AlertDialog.Dialog>
+        </AlertDialog.Container>
+      </AlertDialog.Backdrop>
+    </AlertDialog>
+                                      </Link>
+
+                                      
+                                                          
                          </Table.Cell>
 
                     </Table.Row>
