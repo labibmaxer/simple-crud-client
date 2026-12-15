@@ -1,12 +1,14 @@
 import { Button, Form, Input, Label, Modal, TextField } from '@heroui/react';
 import React from 'react';
 import { getUserbyId } from '../../../lib/data'; 
+import { updateUser } from '../../../lib/actions';
 const UserEditPage = async ({ params }) => {
   const { userid } = await params;
   const user = await getUserbyId(userid);
     console.log('editing user ', user );
     const updateUserWrapper = async (formData) => {
-        return updateUser(user.id, formData);
+        'use server';
+        return updateUser(userid, formData);
     }
     return (
         <div>
@@ -30,7 +32,7 @@ const UserEditPage = async ({ params }) => {
                       cancel 
                      </Button>
                      <Button type="submit" slot="close" variant="secondary">
-                       Add user
+                      edit user
                      </Button>
                        
                     
