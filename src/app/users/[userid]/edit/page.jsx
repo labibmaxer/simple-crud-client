@@ -5,21 +5,23 @@ const UserEditPage = async ({ params }) => {
   const { userid } = await params;
   const user = await getUserbyId(userid);
     console.log('editing user ', user );
-    
+    const updateUserWrapper = async (formData) => {
+        return updateUser(user.id, formData);
+    }
     return (
         <div>
             <h2>editing user: {user.name}</h2>
             <div className='w-1/2 mx-auto'>
-        <Form  className="flex flex-col gap-4" id="contact-form" >
-                         <TextField className="w-full" name="name" type="text" variant="secondary">
+        <Form action={updateUserWrapper} className="flex flex-col gap-4" id="contact-form" >
+                         <TextField className="w-full" name="name" defaultValue={user.name} type="text" variant="secondary">
                            <Label>Name</Label>
                            <Input placeholder="Enter your name" />
                          </TextField>
-                         <TextField className="w-full" name="email" type="email" variant="secondary">
+                         <TextField className="w-full" name="email" defaultValue={user.email} type="email" variant="secondary">
                            <Label>Email</Label>
                            <Input placeholder="Enter your email" />
                          </TextField>
-                         <TextField className="w-full" name="role" type="text" variant="secondary">
+                         <TextField className="w-full" name="role" defaultValue={user.role} type="text" variant="secondary">
                            <Label>Role</Label>
                            <Input placeholder="Enter your role" />
                          </TextField>

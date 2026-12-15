@@ -18,7 +18,20 @@ const newUser =  Object.fromEntries(formData);
      }
   return data;
 }
-
+export const updateUser = async (userId, formData) => {
+    'use server';
+    const updatedUser = Object.fromEntries(formData);
+    const res = await fetch(`http://localhost:5000/users/${userId}`, {
+      method: "PUT",
+      body: JSON.stringify(updatedUser),
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+    const data = await res.json();
+    revalidatePath("/users");
+    return data;
+};
 export const deleteUser = async (userId) => {
   const res = await fetch(`http://localhost:5000/users/${userId}`, {
     method: "DELETE",
