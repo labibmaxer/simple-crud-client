@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Button } from '@heroui/react';
 import { AlertDialog } from '@heroui/react';
 // import { deleteUser } from '../lib/actions';
+
 const UsersTable = ({users, deleteUserAction}) => {
     const handleDelete = async (userId) => { 
         //    await deleteUser(userId);
@@ -32,7 +33,7 @@ const UsersTable = ({users, deleteUserAction}) => {
                             <Link href={`/users/${user._id}`} className="text-blue-500 hover:underline">
                                       <Button variant="outline">Detail</Button>
                                       </Link>
-                                                                  <Link href={`/users/${user._id}`} className="text-blue-500 hover:underline">
+                                                                  <Link href={`/users/${user._id}/edit`} className="text-blue-500 hover:underline">
 
                                       <Button variant="outline">Edit</Button>
                                       </Link>

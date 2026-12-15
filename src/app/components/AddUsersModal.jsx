@@ -14,7 +14,7 @@ import {
 
 import React from 'react';
 
-const AddUsersModal = () => {
+const AddUsersModal = ({ createUserAction }) => {
     return (
         <div>
             <Modal >
@@ -30,7 +30,7 @@ const AddUsersModal = () => {
             </Modal.Header>
             <Modal.Body className="p-6">
               <Surface variant="default">
-                <Form className="flex flex-col gap-4" id="contact-form" >
+                <Form action={createUserAction} className="flex flex-col gap-4" id="contact-form" >
                   <TextField className="w-full" name="name" type="text" variant="secondary">
                     <Label>Name</Label>
                     <Input placeholder="Enter your name" />
@@ -43,20 +43,20 @@ const AddUsersModal = () => {
                     <Label>Role</Label>
                     <Input placeholder="Enter your role" />
                   </TextField>
-                
-                </Form>
-              </Surface>
-            </Modal.Body>
-            <Modal.Footer>
+                    <Modal.Footer>
                   <Button slot="close" variant="secondary">
                cancel 
               </Button>
-              <Button slot="close" variant="secondary">
+              <Button type="submit" slot="close" variant="secondary">
                 Add user
               </Button>
                 
              
             </Modal.Footer>
+                </Form>
+              </Surface>
+            </Modal.Body>
+         
           </Modal.Dialog>
         </Modal.Container>
       </Modal.Backdrop>
