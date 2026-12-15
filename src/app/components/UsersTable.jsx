@@ -1,9 +1,15 @@
+'use client';
 import React from 'react';
 import { Table } from '@heroui/react';
 import Link from 'next/link';
 import { Button } from '@heroui/react';
 import { AlertDialog } from '@heroui/react';
-const UsersTable = ({users}) => {
+// import { deleteUser } from '../lib/actions';
+const UsersTable = ({users, deleteUserAction}) => {
+    const handleDelete = async (userId) => { 
+        //    await deleteUser(userId);
+        await deleteUserAction(userId);
+    }
     return (
         <Table>
     <Table.ScrollContainer>
@@ -51,7 +57,7 @@ const UsersTable = ({users}) => {
               <Button slot="close" variant="tertiary">
                 Cancel
               </Button>
-              <Button slot="close" variant="danger">
+              <Button onClick={() => handleDelete(user._id)} slot="close" variant="danger">
                 Delete Project
               </Button>
             </AlertDialog.Footer>
